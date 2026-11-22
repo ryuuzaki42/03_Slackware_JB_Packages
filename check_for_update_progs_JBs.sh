@@ -149,14 +149,14 @@ maestral(){
 
 keepassxc(){
     link="https://github.com/keepassxreboot/keepassxc/releases/latest"
-    command="grep 'Release ' | head -n1 | sed 's/.*Release //; s/ .*//'"
+    command="grep -m 1 'Release ' | sed 's/.*Release //; s/ .*//'"
 
     checkVersion "KeePassXC" "$link" "$command" "$keepassxc_lv"
 }
 
 teams_for_linux(){
     link="https://github.com/IsmaelMartinez/teams-for-linux/releases"
-    command="grep 'tree/v' | head -n1 | sed 's/.*tree\/v//; s/\".*//'"
+    command="grep -m 1 'tree/v' | sed 's/.*tree\/v//; s/\".*//'"
 
     checkVersion "Teams-for-Linux" "$link" "$command" "$teams_for_linux_lv"
 }
@@ -232,10 +232,10 @@ virtualbox(){
 
 zotero(){
     #link="https://github.com/zotero/zotero/tags"
-    #command="grep 'zotero/releases/tag' | head -n 1 | sed 's/.*tag\///; s/\".*//'"
+    #command="grep -m 1 'zotero/releases/tag' | sed 's/.*tag\///; s/\".*//'"
 
     link="https://www.zotero.org/support/changelog"
-    command="grep 'Changes in [0-9]' | head -n 1 | sed 's/.*in //g; s/ .*//'"
+    command="grep -m 1 'Changes in [0-9]' | sed 's/.*in //g; s/ .*//'"
 
     checkVersion "Zotero" "$link" "$command" "$zotero_lv"
 }
@@ -293,14 +293,14 @@ revouninstaller(){
 
 sumatraPDFReader(){
     link="https://www.sumatrapdfreader.org/download-free-pdf-viewer"
-    command="grep -o 'SumatraPDF-.*-64-install.exe\"' | head -n 1 | cut -d '-' -f2"
+    command="grep -m 1 -o 'SumatraPDF-.*-64-install.exe\"' | cut -d '-' -f2"
 
     checkVersion "SumatraPDF" "$link" "$command" "$sumatraPDFReader_lv"
 }
 
 winrar(){
     link="https://www.win-rar.com/latestnews.html"
-    command="grep -o '>WinRAR [0-9].* Final' | head -n 1 | tr -d 'a-zA-Z <>'"
+    command="grep -m 1 -o '>WinRAR [0-9].* Final' | tr -d 'a-zA-Z <>'"
 
     checkVersion "WinRAR" "$link" "$command" "$winrar_lv"
 }

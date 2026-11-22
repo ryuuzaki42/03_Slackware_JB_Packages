@@ -17,7 +17,7 @@
 #
 # Script: Script to check if some programs has one update
 #
-# Last update: 13/11/2026
+# Last update: 22/11/2026
 #
 # Tip: Pass "win" as parameter to call the windowsPrograms
 # Tip: Pass "all" as parameter to call programs updates
@@ -28,7 +28,7 @@
 
     # GNU/Linux
 #gittyup_lv="1.4.0" # Few updates
-firefox_lv="160.0"
+firefox_lv="160.0.1"
 mangohud_lv="0.8.4"
 masterpdfeditor_lv="5.9.99"
 smplayer_lv="26.8.29"
@@ -38,11 +38,11 @@ tlp_lv="1.11.0"
     # AppImage
 keepassxc_lv="2.8.0"
 maestral_lv="1.9.6"
-mkvtoolnix_lv="103.0"
+mkvtoolnix_lv="104.0"
 opera_lv="140.0.6074.18"
 opera_ffmpeg_codecs_lv="0.120.0"
 qbittorrent_lv="5.3.0"
-teams_for_linux_lv="2.31.1"
+teams_for_linux_lv="2.32.1"
 ventoy_lv="1.1.18"
 zotero_lv="10.0.9" # Mac only
 
@@ -272,7 +272,7 @@ AppImage(){
 # Windows programs
 hwmonitor(){
     link="https://www.cpuid.com/softwares/hwmonitor.html"
-    command="grep -o 'href.*hwmonitor_.*.exe' | head -n1 | grep -o '[0-9].[0-9][0-9]'"
+    command="grep -o 'href.*hwmonitor_.*.exe' | grep -m 1 -o '[0-9].[0-9][0-9]'"
 
     checkVersion "HWMonitor" "$link" "$command" "$hwmonitor_lv"
 }

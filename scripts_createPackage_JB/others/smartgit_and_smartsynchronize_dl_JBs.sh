@@ -33,9 +33,9 @@ else
     fi
 
     if [ "$progBuild" == '1' ]; then
-        progName="smartgit" # last tested: "24.1.5"
+        progName="smartgit" # last tested: "26.1.059"
     elif [ "$progBuild" == '2' ]; then
-        progName="smartsynchronize" # last tested: "4.6.3"
+        progName="smartsynchronize" # last tested: "4.7.0"
     else
         echo -e "\nError: The chosen program ($progBuild) is unknown\n"
         exit 1

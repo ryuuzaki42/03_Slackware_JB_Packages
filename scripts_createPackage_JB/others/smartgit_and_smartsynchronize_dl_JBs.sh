@@ -18,7 +18,7 @@
 # Script: Create a txz from smartsynchronize and/or smartgit from "program"-version.tar.gz
 # Based in: https://slackbuilds.org/repository/14.2/development/smartgit/
 #
-# Last update: 29/09/2025
+# Last update: 25/11/2026
 #
 set -e
 echo -e "\n# Create a txz from smartsynchronize and/or smartgit from \"program\"-version.tar.gz #\n"
@@ -80,29 +80,29 @@ else
     fi
     echo -e "\nWill build $progName, please wait\n"
 
-    #linkDl="https://www.syntevo.com/downloads/$progName"
-    if [ "$progBuild" == '1' ]; then
+    if [ "$progBuild" == '1' ]; then # https://www.smartgit.dev/
         linkDl="https://download.smartgit.dev/smartgit"
-    elif [ "$progBuild" == '2' ]; then
-        linkDl="https://downloads.syntevo.com/downloads/smartsynchronize"
+    elif [ "$progBuild" == '2' ]; then # https://www.syntevo.com/
+        linkDl="https://download.syntevo.com/smartsynchronize"
     fi
 
+    pkg_name="${progName}-${versionDL}-linux-amd64.tar.gz"
     folderDest=$(pwd)
     TAG="1_JB"
     ARCH=noarch
 
-    wget -c "$linkDl/${progName}-linux-${versionDL}.tar.gz"
+    wget -c "$linkDl/$pkg_name"
 
     rm -r "$progName/" 2> /dev/null || true
 
-    tar -xvf "${progName}-linux-${versionDL}.tar.gz"
+    tar -xvf "$pkg_name"
 
     cd "$progName" || exit
     mkdir -p "usr/doc/${progName}-$version/"
-    mv licenses/ changelog.txt readme-linux.txt checksums license.html "$progName.url" "usr/doc/${progName}-$version/"
+    mv licenses/ changelog.url readme-linux.txt checksums license.html "$progName.url" "usr/doc/${progName}-$version/"
 
     if [ "$progBuild" == '2' ]; then
-        mv ./*.pdf "usr/doc/${progName}-$version/" || true
+        #mv ./*.pdf "usr/doc/${progName}-$version/" || true
 
         lnFile="ss"
     else
@@ -122,7 +122,8 @@ else
     fi
 
     if [ "$progBuild" == '2' ]; then
-        mv filemanager-themes/ "usr/share/$progName/"
+        #mv filemanager-themes/ "usr/share/$progName/"
+        echo
     fi
 
     mkdir -p usr/share/applications/
@@ -136,7 +137,7 @@ Type=Application
 Categories=Development;RevisionControl
 Terminal=false
 StartupNotify=true
-Exec=\"/usr/share/$progName/bin/$progName.sh\" %u
+Exec=\"/usr/share/$progName/bin/$progName.sh\" %U
 MimeType=x-scheme-handler/$progName
 Icon=$progName" > "usr/share/applications/${progName}.desktop"
 
@@ -181,5 +182,5 @@ $progName:" >> install/slack-desc
 
     cd ../ || exit
     rm -r "$progName/" || true
-    rm "${progName}-linux-${versionDL}.tar.gz"
+    rm "$pkg_name"
 fi

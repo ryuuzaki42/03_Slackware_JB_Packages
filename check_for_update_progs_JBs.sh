@@ -17,7 +17,7 @@
 #
 # Script: Script to check if some programs has one update
 #
-# Last update: 22/11/2026
+# Last update: 11/12/2026
 #
 # Tip: Pass "win" as parameter to call the windowsPrograms
 # Tip: Pass "all" as parameter to call programs updates
@@ -28,7 +28,7 @@
 
     # GNU/Linux
 #gittyup_lv="1.4.0" # Few updates
-firefox_lv="160.0.1"
+firefox_lv="162.0"
 mangohud_lv="0.8.4"
 masterpdfeditor_lv="5.9.99"
 smplayer_lv="26.8.29"
@@ -39,18 +39,18 @@ tlp_lv="1.11.0"
 keepassxc_lv="2.8.0"
 maestral_lv="1.9.6"
 mkvtoolnix_lv="104.0"
-opera_lv="140.0.6074.18"
-opera_ffmpeg_codecs_lv="0.120.0"
-qbittorrent_lv="5.3.0"
-teams_for_linux_lv="2.32.1"
-ventoy_lv="1.1.18"
-zotero_lv="10.0.9" # Mac only
+opera_lv="142.0.6098.32"
+opera_ffmpeg_codecs_lv="0.121.0"
+qbittorrent_lv="5.3.1"
+teams_for_linux_lv="2.34.0"
+ventoy_lv="1.1.19"
+zotero_lv="10.0.10"
 
     # Windows
 winrar_lv="7.23"
 hwmonitor_lv="1.68"
 notepad_plus_plus_lv="8.9.9.1"
-revouninstaller_lv="2.7.2"
+revouninstaller_lv="2.7.5"
 sumatraPDFReader_lv="3.6.1"
 
 # --------------------------------------------------------------------------- #
@@ -210,8 +210,8 @@ opera_ffmpeg_codecs(){
 }
 
 smplayer(){
-    link="https://www.smplayer.info/downloads/"
-    command="grep -o '\">smplayer.*tar.bz2' | cut -d '.' -f1-3 | cut -d '-' -f2"
+    link="https://github.com/smplayer-dev/smplayer/releases/latest"
+    command="grep -m 1 'Version' | sed 's/.*Version //; s/ .*//'"
 
     checkVersion "SMPlayer" "$link" "$command" "$smplayer_lv"
 }
